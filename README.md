@@ -4,6 +4,8 @@
 
 > Short JavaScript code snippets for all your development needs
 
+本地提醒事项 Web 应用见 [`reminders/`](./reminders/README.md)。
+
 * Visit [our website](https://30secondsofcode.org) to view our snippet collection.
 * Search for snippets that suit your needs. You can search by name, tag, language or using a snippet's description. Just start typing a term and see what comes up.
 * Browse all [snippets](https://30secondsofcode.org/snippets/p/1) or individual [snippet collections](https://30secondsofcode.org/collections/p/1) for each topic.
