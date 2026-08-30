@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PRIORITY_OPTIONS, REPEAT_OPTIONS } from '../constants.js';
 import { emptyDraft, reminderToDraft, validateDraft } from '../utils/reminder.js';
-import { toDatetimeLocal } from '../utils/date.js';
+import { quickDueOptions, toDatetimeLocal } from '../utils/date.js';
 
 /**
  * 新建 / 编辑提醒的对话框。
@@ -85,6 +85,18 @@ export function ReminderForm({ open, reminder, categories, onClose, onSubmit }) 
             <label className="field">
               <span>截止时间</span>
               <input type="datetime-local" value={draft.dueAt} onChange={bind('dueAt')} />
+              <div className="quick-dues">
+                {quickDueOptions().map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    className="chip-btn"
+                    onClick={() => setDraft((prev) => ({ ...prev, dueAt: option.value }))}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
             </label>
             <label className="field">
               <span>优先级</span>

@@ -159,6 +159,35 @@ export function formatDueLabel(iso, now = new Date()) {
 }
 
 /**
+ * 生成表单里的快捷截止时间。
+ *
+ * @param {Date} [now]
+ * @returns {{ id: string, label: string, value: string }[]}
+ */
+export function quickDueOptions(now = new Date()) {
+  const tonight = new Date(now);
+  tonight.setHours(20, 0, 0, 0);
+  if (tonight.getTime() <= now.getTime()) {
+    tonight.setDate(tonight.getDate() + 1);
+  }
+
+  const tomorrow = new Date(now);
+  tomorrow.setDate(now.getDate() + 1);
+  tomorrow.setHours(9, 0, 0, 0);
+
+  const nextWeek = new Date(now);
+  nextWeek.setDate(now.getDate() + 7);
+  nextWeek.setHours(9, 0, 0, 0);
+
+  return [
+    { id: 'tonight', label: '今晚', value: toDatetimeLocal(tonight) },
+    { id: 'tomorrow', label: '明天上午', value: toDatetimeLocal(tomorrow) },
+    { id: 'week', label: '下周', value: toDatetimeLocal(nextWeek) },
+    { id: 'clear', label: '清除', value: '' },
+  ];
+}
+
+/**
  * 返回相对截止时间的简短状态文案。
  *
  * @param {string | null} iso

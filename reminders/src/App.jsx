@@ -20,6 +20,7 @@ export default function App() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(/** @type {import('./types.js').Reminder | null} */ (null));
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [notifyOn, setNotifyOn] = useState(() => localStorage.getItem(NOTIFY_PREF_KEY) === 'on');
   const searchRef = useRef(/** @type {HTMLInputElement | null} */ (null));
@@ -53,6 +54,7 @@ export default function App() {
       if (event.key === 'Escape') {
         setFormOpen(false);
         setSidebarOpen(false);
+        setMoreOpen(false);
       }
     }
     window.addEventListener('keydown', onKey);
@@ -199,18 +201,62 @@ export default function App() {
           <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="切换主题">
             {theme === 'dark' ? '☀' : '☾'}
           </button>
-          <button type="button" className="ghost-btn" onClick={handleNotifyToggle}>
-            {notifyOn ? '通知开' : '通知关'}
-          </button>
-          <button type="button" className="ghost-btn" onClick={handleExport}>
-            导出
-          </button>
-          <button type="button" className="ghost-btn" onClick={() => importRef.current?.click()}>
-            导入
-          </button>
+          <div className="toolbar-extra desktop-only">
+            <button type="button" className="ghost-btn" onClick={handleNotifyToggle}>
+              {notifyOn ? '通知开' : '通知关'}
+            </button>
+            <button type="button" className="ghost-btn" onClick={handleExport}>
+              导出
+            </button>
+            <button type="button" className="ghost-btn" onClick={() => importRef.current?.click()}>
+              导入
+            </button>
+          </div>
+          <div className="more-wrap mobile-only">
+            <button
+              type="button"
+              className="ghost-btn"
+              aria-expanded={moreOpen}
+              aria-label="更多操作"
+              onClick={() => setMoreOpen((open) => !open)}
+            >
+              更多
+            </button>
+            {moreOpen ? (
+              <div className="more-menu">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    handleNotifyToggle();
+                  }}
+                >
+                  {notifyOn ? '关闭通知' : '开启通知'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    handleExport();
+                  }}
+                >
+                  导出 JSON
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreOpen(false);
+                    importRef.current?.click();
+                  }}
+                >
+                  导入 JSON
+                </button>
+              </div>
+            ) : null}
+          </div>
           <input ref={importRef} type="file" accept="application/json" hidden onChange={handleImport} />
           <button type="button" className="primary-btn" onClick={openCreate}>
-            新建（N）
+            新建
           </button>
         </header>
         <section className="content">

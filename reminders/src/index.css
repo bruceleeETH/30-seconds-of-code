@@ -168,6 +168,66 @@ textarea:focus-visible {
   padding: 22px 28px 8px;
 }
 
+.toolbar-extra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.more-wrap {
+  position: relative;
+}
+
+.more-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 140px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+}
+
+.more-menu button {
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.more-menu button:hover {
+  background: var(--chip);
+}
+
+.desktop-only {
+  display: flex;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.quick-dues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.chip-btn {
+  border: 1px solid var(--rule);
+  background: var(--chip);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
 .search {
   flex: 1;
   display: flex;
@@ -468,6 +528,31 @@ textarea:focus-visible {
 
   .menu-btn {
     display: grid;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    order: 5;
+    flex: 1 1 100%;
+  }
+
+  .reminder-card {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .card-actions {
+    grid-column: 2;
   }
 
   .sidebar-backdrop {

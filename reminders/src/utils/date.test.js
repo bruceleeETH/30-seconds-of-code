@@ -7,6 +7,7 @@ import {
   isSameDay,
   isUpcoming,
   nextDueAt,
+  quickDueOptions,
   toDatetimeLocal,
 } from './date.js';
 
@@ -47,5 +48,14 @@ describe('date helpers', () => {
     expect(formatDueLabel(new Date('2026-08-30T15:30:00').toISOString(), now)).toMatch(/^今天/);
     expect(formatDueLabel(new Date('2026-08-31T08:00:00').toISOString(), now)).toMatch(/^明天/);
     expect(formatDueLabel(new Date('2026-08-29T08:00:00').toISOString(), now)).toMatch(/^昨天/);
+  });
+
+  it('builds quick due options from the current time', () => {
+    const now = new Date('2026-08-30T10:00:00');
+    const options = quickDueOptions(now);
+    expect(options.map((item) => item.id)).toEqual(['tonight', 'tomorrow', 'week', 'clear']);
+    expect(options[0].value).toBe('2026-08-30T20:00');
+    expect(options[1].value).toBe('2026-08-31T09:00');
+    expect(options[3].value).toBe('');
   });
 });
